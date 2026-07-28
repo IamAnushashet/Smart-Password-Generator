@@ -73,6 +73,15 @@ Smart-Password-Generator-Pro
 
 ## Screenshots
 
+### Home Screen
+![Home Screen](screenshots/home.png)
+
+### Generated Password
+![Generated Password](screenshots/generated.png)
+
+### Security Analysis
+![Security Analysis](screenshots/security.png)
+
 ### Home
 
 ![Home](screenshots/home.png)

@@ -35,10 +35,7 @@ class PasswordGUI(ctk.CTk):
             "1000x1000"
         )
         self.minsize(1000,900)
-        self.resizable(
-            False,
-            False
-        )
+        self.state("zoomed")
 
         self.configure(
             fg_color="#050816"
@@ -65,75 +62,37 @@ class PasswordGUI(ctk.CTk):
         # HEADER
         # ==========================
 
+        from PIL import Image
+        import customtkinter as ctk
+
+        # Header Frame
         header = ctk.CTkFrame(
-
             self,
-
             fg_color="#0B1220",
-
             corner_radius=20
-
         )
+        header.pack(fill="x", padx=20, pady=20)
 
-        header.pack(
-
-            fill="x",
-
-            padx=20,
-
-            pady=20
-
-        )
-
-
-        # Logo
-
+        # Load Logo
         try:
+            logo = Image.open("assets/logo.png")
 
-            logo = Image.open(
-                "assets/logo.png"
-            )
-
-
-            logo = logo.resize(
-                (80,80)
-            )
-
-
-            self.logo_img = ctk.CTkImage(
-
+            self.logo_image = ctk.CTkImage(
                 light_image=logo,
-
                 dark_image=logo,
-
-                size=(80,80)
-
+                size=(80, 80)
             )
-
 
             logo_label = ctk.CTkLabel(
-
                 header,
-
-                image=self.logo_img,
-
+                image=self.logo_image,
                 text=""
-
             )
 
+            logo_label.pack(side="left", padx=20)
 
-            logo_label.pack(
-
-                side="left",
-
-                padx=20
-
-            )
-
-
-        except:
-
-            pass
+        except FileNotFoundError:
+            print("assets/logo.png not found")
 
 
 
@@ -142,7 +101,7 @@ class PasswordGUI(ctk.CTk):
             header,
 
             text=
-            "🔐 SMART PASSWORD GENERATOR PRO\n"
+            "SMART PASSWORD GENERATOR PRO\n"
             "CYBER SECURITY EDITION",
 
             font=
@@ -157,11 +116,7 @@ class PasswordGUI(ctk.CTk):
         )
 
 
-        title.pack(
-
-            pady=20
-
-        )
+        title.pack(side="left", padx=10)
 
 
 
@@ -181,15 +136,7 @@ class PasswordGUI(ctk.CTk):
         )
 
 
-        settings.pack(
-
-            fill="x",
-
-            padx=20,
-
-            pady=10
-
-        )
+        settings.pack(fill="x", padx=20, pady=5)
 
 
 
@@ -226,7 +173,7 @@ class PasswordGUI(ctk.CTk):
 
             from_=4,
 
-            to=64,
+            to=60,
 
             number_of_steps=60,
 
@@ -238,16 +185,14 @@ class PasswordGUI(ctk.CTk):
 
 
         self.length_slider.set(
-            16
+            15
         )
 
 
         self.length_slider.pack(
-
             fill="x",
-
-            padx=30
-
+            padx=80,
+            pady=5
         )
 
 
@@ -261,7 +206,7 @@ class PasswordGUI(ctk.CTk):
             font=
             (
                 "Arial",
-                16
+                14
             )
 
         )
@@ -482,11 +427,7 @@ class PasswordGUI(ctk.CTk):
         )
 
 
-        output.pack(
-            fill="x",
-            padx=20,
-            pady=10
-        )
+        output.pack(fill="both", expand=True, padx=20, pady=5)
 
 
         ctk.CTkLabel(
@@ -512,27 +453,20 @@ class PasswordGUI(ctk.CTk):
 
 
         self.password_box = ctk.CTkTextbox(
-
             output,
-
             height=120,
-
             width=850,
-
-            font=
-            (
-                "Consolas",
-                16
-            )
-
+            font=("Consolas", 15)
         )
+
+        
 
 
         self.password_box.pack(
 
-            padx=20,
+            padx=10,
 
-            pady=10
+            pady=5
 
         )
 
@@ -635,8 +569,9 @@ class PasswordGUI(ctk.CTk):
         print("BUTTONS CREATED")
         button_frame = ctk.CTkFrame(
             self,
-            fg_color="#0B1220",
-            corner_radius=20
+            fg_color="#101A2E",
+            corner_radius=25,
+            height=80
         )
 
         button_frame.pack(
@@ -648,11 +583,13 @@ class PasswordGUI(ctk.CTk):
 
         ctk.CTkButton(
             button_frame,
-            text="⚡ Generate",
+            text="⚡ Generate Password",
             command=self.generate_passwords,
-            width=150,
-            fg_color="#00AA66",
-            hover_color="#00CC88"
+            width=240,
+            height=50,
+            font=("Arial", 18, "bold"),
+            fg_color="#00C853",
+            hover_color="#00E676"
         ).grid(
             row=0,
             column=0,
@@ -665,7 +602,9 @@ class PasswordGUI(ctk.CTk):
             button_frame,
             text="📋 Copy",
             command=self.copy_password,
-            width=150
+            width=110,
+            height=40,
+            font=("Arial", 14)
         ).grid(
             row=0,
             column=1,
@@ -677,7 +616,9 @@ class PasswordGUI(ctk.CTk):
             button_frame,
             text="👁 Show / Hide",
             command=self.toggle_password_visibility,
-            width=150
+            height=40,
+            width=110,
+            font=("Arial", 14)
         ).grid(
             row=0,
             column=2,
@@ -689,7 +630,9 @@ class PasswordGUI(ctk.CTk):
             button_frame,
             text="💾 Save",
             command=self.save_passwords,
-            width=150
+            width=110,
+            height=40,
+            font=("Arial", 14)
         ).grid(
             row=0,
             column=3,
@@ -701,7 +644,9 @@ class PasswordGUI(ctk.CTk):
             button_frame,
             text="🗑 Clear",
             command=self.clear_output,
-            width=150
+            width=110,
+            height=40,
+            font=("Arial", 14)
         ).grid(
             row=0,
             column=4,

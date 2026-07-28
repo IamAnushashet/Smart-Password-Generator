@@ -25,11 +25,13 @@ class PasswordManager:
 
 
     # -------------------------
+    ## -------------------------
     # Create / Load Encryption Key
-    # -------------------------
+        # -------------------------
 
     def load_key(self):
 
+        # Create new key if not available
         if not os.path.exists(KEY_FILE):
 
             key = Fernet.generate_key()
@@ -41,14 +43,42 @@ class PasswordManager:
 
                 file.write(key)
 
+            return key
 
+
+        # Read existing key
         with open(
             KEY_FILE,
             "rb"
         ) as file:
 
-            return file.read()
+            key = file.read()
 
+
+        # Check whether key is valid
+        try:
+
+            Fernet(key)
+
+            return key
+
+
+        except Exception:
+
+            print("Invalid key detected. Creating new key...")
+
+
+            key = Fernet.generate_key()
+
+            with open(
+                KEY_FILE,
+                "wb"
+            ) as file:
+
+                file.write(key)
+
+
+            return key
 
 
     # -------------------------
@@ -62,11 +92,10 @@ class PasswordManager:
 
 
         data = (
-            f"""
-Date: {datetime.now()}
-Password: {password}
-----------------------
-"""
+            f"""Date: {datetime.now()}
+            Password: {password}
+            ----------------------
+            """
         )
 
 

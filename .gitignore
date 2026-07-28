@@ -23,7 +23,6 @@ env/
 
 .env
 
-
 # ======================
 # Security Files
 # DO NOT UPLOAD
@@ -32,7 +31,6 @@ env/
 key.key
 passwords.enc
 passwords.txt
-
 
 # ======================
 # IDE Files
